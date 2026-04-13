@@ -35,30 +35,43 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.height = window.innerHeight;
 
         const petals = [];
-        const numPetals = 50; // 벚꽃잎 개수
+        const numPetals = 120; // 벚꽃잎 개수를 더 풍성하게 늘림
 
         class Petal {
             constructor() {
+                this.reset();
+                // 처음 시작할 때는 화면 전체에 무작위로 분포시켜 자연스럽게
+                this.y = Math.random() * canvas.height;
+            }
+
+            reset() {
                 this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height - canvas.height;
-                this.size = Math.random() * 8 + 6; // 6 ~ 14 크기
-                this.speedY = Math.random() * 1.5 + 0.5; // 떨어지는 속도
-                this.speedX = Math.random() * 2 - 1; // 좌우 흔들림
+                this.y = -Math.random() * 200 - 20; // 화면 위에서 무작위 시작
+                this.size = Math.random() * 7 + 5; // 5 ~ 12 크기 (약간 아담하고 예쁘게)
+                this.speedY = Math.random() * 1.2 + 0.6; // 떨어지는 속도 다양화
+                this.speedX = Math.random() * 1.5 - 0.75; // 좌우 흔들림
                 this.rotation = Math.random() * 360;
-                this.rotationSpeed = Math.random() * 1.5 - 0.75;
-                this.opacity = Math.random() * 0.5 + 0.5; // 투명도
+                this.rotationSpeed = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.4 + 0.4; // 0.4 ~ 0.8 투명도
+                
+                // 벚꽃 색상도 조금씩 섞어서 더 자연스럽게 (연핑크 ~ 진핑크)
+                const colors = ['#ffd1dc', '#ffb7c5', '#ffc0cb', '#ffe4e1'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.05 + 0.01;
             }
             
             update() {
                 this.y += this.speedY;
-                // 약간의 바람(sin 곡선)을 타도록 함
-                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+                this.wobble += this.wobbleSpeed;
+                // 바람에 살랑이는 듯 한 좌우 흔들림 (사인파 응용)
+                this.x += this.speedX + Math.sin(this.wobble) * 0.8;
                 this.rotation += this.rotationSpeed;
                 
-                // 화면 아래로 벗어나면 위로 다시 배치
-                if (this.y > canvas.height) {
-                    this.y = -this.size;
-                    this.x = Math.random() * canvas.width;
+                // 화면 아래나 옆으로 벗어나면 위에서 다시 시작
+                if (this.y > canvas.height + 50 || this.x > canvas.width + 50 || this.x < -50) {
+                    this.reset();
                 }
             }
             
@@ -66,14 +79,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.save();
                 ctx.translate(this.x, this.y);
                 ctx.rotate(this.rotation * Math.PI / 180);
+                // 약간의 부드러움을 위해 그림자 효과 추가
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = this.color;
                 ctx.globalAlpha = this.opacity;
-                // 벚꽃 핑크색
-                ctx.fillStyle = '#ffb7c5'; 
+                ctx.fillStyle = this.color; 
                 ctx.beginPath();
-                // 꽃잎 모양 그리기
-                ctx.moveTo(0, 0);
-                ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, this.size/2, 0, this.size);
-                ctx.bezierCurveTo(this.size, this.size/2, this.size/2, -this.size/2, 0, 0);
+                // 부드러운 벚꽃잎 모양
+                ctx.moveTo(0, 0 - this.size / 2);
+                ctx.bezierCurveTo(this.size / 2, 0 - this.size / 2, this.size / 2, this.size / 2, 0, this.size / 2);
+                ctx.bezierCurveTo(-this.size / 2, this.size / 2, -this.size / 2, 0 - this.size / 2, 0, 0 - this.size / 2);
                 ctx.fill();
                 ctx.restore();
             }
