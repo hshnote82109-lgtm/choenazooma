@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블로그 글 | 황선화 포트폴리오</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8rem 5% 5rem;
+            background-color: #fff;
+            min-height: 100vh;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+        .back-btn:hover {
+            color: var(--text-primary);
+        }
+        .blog-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="scrolled">
+        <div class="header-container">
+            <a href="index.html" class="logo">SUNHWA.</a>
+            <nav class="nav-menu">
+                <a href="index.html#about">About</a>
+                <a href="index.html#portfolio">Works</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="blog-container">
+        <a href="index.html#portfolio" class="back-btn">&larr; Back to Portfolio</a>
+        <div class="blog-content">
+            <img src="blog_img1.png" alt="블로그 글 이미지 1">
+            <img src="blog_img2.png" alt="블로그 글 이미지 2">
+            <img src="blog_img3.png" alt="블로그 글 이미지 3">
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2 class="footer-logo">SUNHWA HWANG</h2>
+                <p class="footer-slogan">Curating serenity through stories.</p>
+            </div>
+            <div class="footer-links">
+                <h4 class="footer-heading">Social</h4>
+                <ul class="sns-list">
+                    <li><a href="https://www.instagram.com/hwangseonhwa193/" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.youtube.com/@%EC%84%A0%ED%99%94%ED%99%A9-w6u" target="_blank">YouTube</a></li>
+                    <li><a href="https://blog.naver.com/shhhhhh98" target="_blank">Brunch / Blog</a></li>
+                    <li><a href="#" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="footer-heading">Contact</h4>
+                <a href="mailto:shhhhhh98@naver.com" class="email-link">shhhhhh98@naver.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sunhwa Hwang. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
